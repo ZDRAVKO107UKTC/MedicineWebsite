@@ -2,8 +2,9 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 
-const char* ssid = "Test";
-const char* password = "12345678";
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
+const char* apiKey = "YOUR_DEVICE_API_KEY"; // same value as DEVICE_API_KEY on the server
 
 const char* scheduleUrl = "http://192.168.193.122/medicine_website/get_schedule.php";
 const char* confirmUrl  = "http://192.168.193.122/medicine_website/mark_taken_api.php";
@@ -115,6 +116,7 @@ void sendConfirmation(int id) {
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
     http.begin(confirmUrl);
+    http.addHeader("X-Api-Key", apiKey);
     http.addHeader("Content-Type", "application/x-www-form-urlencoded");
 
     String postData = "id=" + String(id);
@@ -136,6 +138,7 @@ void fetchSchedule() {
   if (WiFi.status() == WL_CONNECTED) {
     HTTPClient http;
     http.begin(scheduleUrl);
+    http.addHeader("X-Api-Key", apiKey);
     int httpCode = http.GET();
 
     if (httpCode == 200) {
